@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jean de Dieu Kwizera | Data Engineer &amp; Data Scientist</title>
+<meta name="description" content="Data engineer and data scientist in Kigali, Rwanda. I build reliable data pipelines, data quality and governance, and AI that cites its sources. MSc, Carnegie Mellon University Africa.">
+<meta name="author" content="Jean de Dieu Kwizera">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Jean de Dieu Kwizera | Data Engineer & Data Scientist">
+<meta property="og:description" content="Reliable data pipelines, data quality and governance, and AI that organisations can trust. Kigali, Rwanda.">
+<meta property="og:image" content="https://jeadedieu.github.io/assets/og-image.png">
+<meta property="og:url" content="https://jeadedieu.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root{
+    --navy:#1F3864; --navy-2:#2A4A80; --teal:#1B7A70; --teal-l:#E3F2EF; --amber:#B9770E; --amber-l:#FBF1DE;
+    --ink:#1B2333; --muted:#5A6477; --line:#E2E7EF; --bg:#F6F8FB; --card:#FFFFFF;
+    --radius:14px; --shadow:0 1px 2px rgba(16,24,40,.05),0 4px 14px rgba(16,24,40,.06);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:76px}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);
+       background:var(--bg);line-height:1.6;font-size:16.5px;-webkit-font-smoothing:antialiased}
+  a{color:var(--navy-2);text-decoration:none}
+  a:hover{text-decoration:underline}
+  img{max-width:100%;height:auto;display:block}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+  .skip{position:absolute;left:-999px;top:8px;background:#fff;padding:8px 12px;border-radius:8px;z-index:100}
+  .skip:focus{left:12px}
+
+  /* header */
+  header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:saturate(180%) blur(10px);
+         border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--navy);font-size:17px}
+  .brand:hover{text-decoration:none}
+  .brand img{width:30px;height:30px}
+  .links{display:flex;gap:22px;align-items:center}
+  .links a{color:var(--ink);font-size:15px;font-weight:500}
+  .links a.cv{background:var(--navy);color:#fff;padding:8px 14px;border-radius:9px}
+  .links a.cv:hover{background:var(--navy-2);text-decoration:none}
+  @media (max-width:860px){.links a:not(.cv){display:none}}
+
+  /* buttons */
+  .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:10px;font-weight:600;font-size:15px;
+       border:1px solid var(--line);background:#fff;color:var(--ink)}
+  .btn:hover{text-decoration:none;border-color:#c9d1de}
+  .btn.primary{background:var(--navy);border-color:var(--navy);color:#fff}
+  .btn.primary:hover{background:var(--navy-2)}
+  .btn svg{width:18px;height:18px}
+
+  /* hero */
+  .hero{padding:64px 0 40px;background:linear-gradient(180deg,#fff 0%,var(--bg) 100%)}
+  .hero-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:44px;align-items:center}
+  .eyebrow{font-size:13.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
+  h1{font-size:44px;line-height:1.15;margin:12px 0 16px;color:var(--navy);letter-spacing:-.01em}
+  .lead{font-size:18.5px;color:var(--muted);max-width:620px;margin:0}
+  .glance{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px 24px}
+  .glance h2{font-size:15px;margin:0 0 12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+  .glance ul{list-style:none;margin:0;padding:0}
+  .glance li{padding:10px 0 10px 14px;border-left:3px solid var(--teal);margin-bottom:10px;background:#FAFCFD;border-radius:0 8px 8px 0}
+  .glance li.award{border-left-color:var(--amber);background:var(--amber-l)}
+  .glance b{display:block;color:var(--ink);font-size:15.5px}
+  .glance span{color:var(--muted);font-size:14.5px}
+  @media (max-width:900px){.hero-grid{grid-template-columns:1fr}h1{font-size:36px}}
+
+  /* sections */
+  section{padding:56px 0}
+  .head{margin-bottom:28px}
+  .head h2{font-size:30px;margin:6px 0 8px;color:var(--navy);letter-spacing:-.01em}
+  .head p{margin:0;color:var(--muted);max-width:720px}
+
+  /* what I do */
+  .three{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  @media (max-width:900px){.three{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px}
+  .card h3{margin:0 0 8px;font-size:19px;color:var(--navy)}
+  .card p{margin:0 0 14px;color:var(--muted)}
+  .icon{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;margin-bottom:14px;background:var(--teal-l);color:var(--teal)}
+  .icon svg{width:22px;height:22px}
+  .tags{display:flex;flex-wrap:wrap;gap:7px;margin:0;padding:0;list-style:none}
+  .tags li{font-size:13px;padding:4px 10px;border-radius:999px;background:#EEF2F8;color:#33425C;font-weight:500}
+
+  /* featured projects */
+  .feature{display:grid;grid-template-columns:1fr 1fr;gap:0;background:var(--card);border:1px solid var(--line);
+           border-radius:18px;box-shadow:var(--shadow);overflow:hidden;margin-bottom:28px}
+  .feature .body{padding:30px 32px}
+  .feature .shot{background:#EEF2F7;border-left:1px solid var(--line);padding:30px 22px;display:flex;flex-direction:column;justify-content:flex-start}
+  .feature .shot img{border-radius:10px;border:1px solid var(--line);box-shadow:var(--shadow);background:#fff}
+  .feature .shot figcaption{font-size:13.5px;color:var(--muted);margin-top:10px;text-align:center}
+  .feature figure{margin:0}
+  .kicker{font-size:13px;font-weight:700;color:var(--teal);text-transform:uppercase;letter-spacing:.06em}
+  .feature h3{font-size:25px;margin:6px 0 4px;color:var(--navy);line-height:1.25}
+  .feature .sub{color:var(--muted);margin:0 0 16px;font-weight:500}
+  .problem{background:var(--bg);border-radius:10px;padding:12px 14px;margin:0 0 16px;font-size:15.5px}
+  .problem b{color:var(--navy)}
+  .feature ul.points{margin:0 0 18px;padding-left:20px}
+  .feature ul.points li{margin-bottom:6px}
+  .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 18px}
+  .metric{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#FBFCFE}
+  .metric b{display:block;font-size:19px;color:var(--navy);line-height:1.2}
+  .metric span{font-size:13px;color:var(--muted);line-height:1.35;display:block;margin-top:2px}
+  .proj-links{display:flex;flex-wrap:wrap;gap:16px;margin-top:16px;font-weight:600;font-size:15px}
+  .proj-links a{display:inline-flex;align-items:center;gap:6px}
+  .proj-links svg{width:16px;height:16px}
+  @media (max-width:980px){.feature{grid-template-columns:1fr}.feature .shot{border-left:0;border-top:1px solid var(--line)}}
+  @media (max-width:560px){.metrics{grid-template-columns:1fr 1fr}.feature .body{padding:22px}}
+
+  /* more projects */
+  .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  @media (max-width:900px){.grid2{grid-template-columns:1fr}}
+  .pcard{display:flex;flex-direction:column}
+  .pcard .badge{align-self:flex-start;font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:999px;margin-bottom:12px;
+                background:var(--teal-l);color:var(--teal)}
+  .pcard .badge.award{background:var(--amber-l);color:var(--amber)}
+  .pcard h3{font-size:19px}
+  .pcard .meta{font-size:14px;color:var(--muted);margin:-2px 0 10px}
+  .pcard ul{margin:0 0 14px;padding-left:20px;color:var(--ink)}
+  .pcard ul li{margin-bottom:5px;font-size:15.5px}
+  .pcard .tags{margin-top:auto}
+  .small-list{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:20px}
+  @media (max-width:900px){.small-list{grid-template-columns:1fr}}
+  .small-list .card{padding:18px 20px}
+  .small-list h4{margin:0 0 4px;color:var(--navy);font-size:16.5px}
+  .small-list p{margin:0;font-size:15px}
+
+  /* experience */
+  .timeline{position:relative;margin:0;padding:0;list-style:none}
+  .timeline li{position:relative;padding:0 0 26px 28px;border-left:2px solid var(--line);margin-left:8px}
+  .timeline li:last-child{padding-bottom:0}
+  .timeline li::before{content:"";position:absolute;left:-8px;top:4px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--teal)}
+  .timeline h3{margin:0;font-size:18px;color:var(--navy)}
+  .timeline .when{font-size:14px;color:var(--muted);font-weight:600;margin:2px 0 8px}
+  .timeline ul{margin:0;padding-left:20px;list-style:disc}
+  .timeline ul li{border:0;padding:0;margin:0 0 5px}
+  .timeline ul li::before{display:none}
+  .two{display:grid;grid-template-columns:1.25fr 1fr;gap:28px}
+  @media (max-width:900px){.two{grid-template-columns:1fr}}
+  .edu .item{padding:14px 0;border-bottom:1px solid var(--line)}
+  .edu .item:last-child{border-bottom:0}
+  .edu h3{margin:0;font-size:17px;color:var(--navy)}
+  .edu .when{font-size:14px;color:var(--muted);font-weight:600}
+  .edu p{margin:4px 0 0;font-size:14.5px;color:var(--muted)}
+
+  /* skills */
+  .skills{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media (max-width:900px){.skills{grid-template-columns:1fr}}
+  .skills h3{font-size:16px;margin:0 0 10px;color:var(--navy)}
+  .certs{margin-top:22px}
+  .certs ul{margin:8px 0 0;padding-left:20px}
+
+  /* contact */
+  .contact{background:var(--navy);color:#fff;border-radius:20px;padding:42px;display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center}
+  .contact h2{color:#fff;font-size:30px;margin:0 0 10px}
+  .contact p{color:#D5DDEB;margin:0}
+  .contact .btn{background:#fff;color:var(--navy);border-color:#fff}
+  .contact .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
+  .contact .btns{margin-top:0;justify-content:flex-end}
+  @media (max-width:900px){.contact{grid-template-columns:1fr;padding:30px}.contact .btns{justify-content:flex-start}}
+  footer{padding:30px 0 40px;color:var(--muted);font-size:14px;text-align:center}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top"><img src="assets/favicon.svg" alt="">Jean de Dieu Kwizera</a>
+    <nav class="links" aria-label="Main">
+      <a href="#projects">Projects</a>
+      <a href="#research">Awards &amp; research</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+      <a class="cv" href="assets/Jean_de_Dieu_Kwizera_CV.pdf" target="_blank" rel="noopener">Download CV</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<!-- ================= HERO ================= -->
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Data Engineer · Data Scientist · Kigali, Rwanda</div>
+      <h1>I build data pipelines and AI that organisations can trust.</h1>
+      <p class="lead">I turn raw, messy data into reliable, documented datasets, and put them to work in reports,
+        machine-learning models and AI assistants that cite their sources. MSc from Carnegie Mellon University Africa;
+        MEng from Beihang University.</p>
+      <div class="btns">
+        <a class="btn primary" href="#projects">See my projects</a>
+        <a class="btn" href="assets/Jean_de_Dieu_Kwizera_CV.pdf" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>Download CV</a>
+        <a class="btn" href="https://github.com/jeadedieu" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 00-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 015.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0012 .5z"/></svg>GitHub</a>
+      </div>
+    </div>
+    <aside class="glance" aria-label="At a glance">
+      <h2>At a glance</h2>
+      <ul>
+        <li class="award"><b>Innovation Award (GEO AI), ITU AI for Good 2026</b><span>Team lead, ITU AI and Space Computing Challenge</span></li>
+        <li><b>Imari: 25 of 25 planted data errors caught</b><span>and an AI assistant at 97% accuracy with no data leaks</span></li>
+        <li><b>Karoo: about R1.6M in unpaid orders found</b><span>by a daily, tested ELT pipeline's payment reconciliation</span></li>
+        <li><b>Millions of transport transactions analysed</b><span>Data Scientist Intern / Research Assistant, RURA &amp; CMU-Africa</span></li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<!-- ================= WHAT I DO ================= -->
+<section id="about">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">What I do</div>
+      <h2>From raw data to decisions people can rely on</h2>
+      <p>Most data problems are trust problems. I build the whole path: getting data in safely, checking it, documenting
+        it, and only then analysing it or putting AI on top of it.</p>
+    </div>
+    <div class="three">
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h10M4 12h16M4 18h10"/><circle cx="18" cy="6" r="2"/><circle cx="18" cy="18" r="2"/></svg></div>
+        <h3>Data engineering</h3>
+        <p>Pipelines that are safe to re-run: APIs, files and databases loaded incrementally, modelled in dbt, scheduled
+          in Airflow, tested in CI.</p>
+        <ul class="tags"><li>Python</li><li>SQL</li><li>PostgreSQL</li><li>dbt</li><li>Airflow</li><li>Docker</li></ul>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div>
+        <h3>Data quality &amp; governance</h3>
+        <p>Documented quality rules, reconciliation between systems, catalogues with owners and lineage, and access that
+          follows how sensitive the data is.</p>
+        <ul class="tags"><li>DAMA-DMBOK</li><li>Data quality</li><li>Lineage</li><li>ClickHouse</li><li>Access control</li></ul>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19V5m0 14h16M8 15l3-4 3 2 5-6"/></svg></div>
+        <h3>Machine learning &amp; AI</h3>
+        <p>Forecasting and predictive models with leakage-safe validation; assistants and agents with checked citations,
+          and honest evaluation of how well they work.</p>
+        <ul class="tags"><li>scikit-learn</li><li>XGBoost</li><li>PyTorch</li><li>LLMs &amp; RAG</li><li>LoRA</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FEATURED PROJECTS ================= -->
+<section id="projects">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">Featured projects</div>
+      <h2>Two complete data platforms</h2>
+      <p>Both are public on GitHub, run in Docker, and are tested automatically on every change.</p>
+    </div>
+
+    <article class="feature">
+      <div class="body">
+        <div class="kicker">Personal project · 2026</div>
+        <h3>Imari: a governed data &amp; AI platform for bank supervision</h3>
+        <p class="sub">Collects banks' monthly reports, checks them, publishes only trusted data, and lets people use it
+          safely through an API, fast analytics and AI.</p>
+        <p class="problem"><b>The problem.</b> A supervisor receives monthly financial returns from 12 institutions.
+          Some arrive late, some are wrong, some are corrected later, and each bank may see only its own data.</p>
+        <ul class="points">
+          <li>Incremental pipelines from a PostgreSQL reporting system, the World Bank API and 3 million payment
+            transactions into a warehouse modelled in dbt.</li>
+          <li>13 documented quality rules act as a gate: a failing return is held back and its owner is told which
+            rule it broke, while everyone else's data is published.</li>
+          <li>A ClickHouse star schema reconciled with PostgreSQL every month, a catalogue of every table with owner,
+            sensitivity and lineage, and a role-based data API.</li>
+          <li>An AI assistant and an agent that answer from regulations and data with checked citations, an
+            evaluation harness, and a LoRA fine-tuning experiment; scheduled with Airflow.</li>
+        </ul>
+        <div class="metrics">
+          <div class="metric"><b>25 / 25</b><span>planted data errors caught, no false alarms</span></div>
+          <div class="metric"><b>17–92×</b><span>faster analytical queries in ClickHouse</span></div>
+          <div class="metric"><b>97%</b><span>AI assistant accuracy, 0 data leaks</span></div>
+          <div class="metric"><b>13% → 83%</b><span>small open model after LoRA fine-tuning</span></div>
+          <div class="metric"><b>49 / 288</b><span>tables / columns catalogued with owners</span></div>
+          <div class="metric"><b>201</b><span>automated tests on every push</span></div>
+        </div>
+        <ul class="tags"><li>Python</li><li>SQL</li><li>PostgreSQL</li><li>pgvector</li><li>ClickHouse</li><li>dbt</li>
+          <li>FastAPI</li><li>Airflow</li><li>Docker</li><li>Claude</li><li>Hugging Face</li><li>GitHub Actions</li></ul>
+        <div class="proj-links">
+          <a href="https://github.com/jeadedieu/imari-data-ai-platform" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>View the code and README</a>
+        </div>
+      </div>
+      <figure class="shot">
+        <img src="assets/imari-airflow.webp" width="1180" height="676"
+             alt="Airflow 3.4 showing the imari_monthly_returns DAG with two successful runs and every task green">
+        <figcaption>The monthly pipeline running in Airflow 3.4: load, transform, quality, quality gate, certified marts,
+          ClickHouse, governance.</figcaption>
+      </figure>
+    </article>
+
+    <article class="feature">
+      <div class="body">
+        <div class="kicker">Personal project · 2026</div>
+        <h3>Karoo: an end-to-end ELT pipeline for a multi-currency retailer</h3>
+        <p class="sub">A daily pipeline that turns an unreliable payments API, changing files and exchange rates into
+          tested, trustworthy finance data.</p>
+        <p class="problem"><b>The problem.</b> A finance team needs revenue in rand, the effect of exchange rates, and a
+          payment reconciliation every morning, from sources that are slow, messy or change without warning.</p>
+        <ul class="points">
+          <li>Extracted 123K orders and 123K payments from a paginated, rate-limited REST API (with retries and
+            backoff), daily CSV and JSON files whose format changed mid-year, and European Central Bank exchange rates.</li>
+          <li>Chose a loading strategy for each source (upserts, partition replacement, full refresh), so re-runs and
+            backfills never duplicate data.</li>
+          <li>Modelled raw, staging, intermediate and mart layers in dbt with 31 data tests; invalid orders are
+            quarantined with the reason.</li>
+          <li>A daily Airflow DAG with parallel loads and a freshness check; one <code>docker compose up</code> starts
+            everything; CI runs the tests and the full pipeline on every push.</li>
+        </ul>
+        <div class="metrics">
+          <div class="metric"><b>≈ R1.6M</b><span>in unpaid orders found by reconciliation</span></div>
+          <div class="metric"><b>364</b><span>double charges flagged</span></div>
+          <div class="metric"><b>&lt; 2 s</b><span>daily load per source (4.5 min full load)</span></div>
+          <div class="metric"><b>1.2%</b><span>of orders quarantined, each with a reason</span></div>
+          <div class="metric"><b>31</b><span>dbt data tests</span></div>
+          <div class="metric"><b>17</b><span>unit and integration tests in CI</span></div>
+        </div>
+        <ul class="tags"><li>Python</li><li>SQL</li><li>PostgreSQL</li><li>dbt</li><li>Airflow</li><li>Docker Compose</li>
+          <li>GitHub Actions</li><li>pytest</li></ul>
+        <div class="proj-links">
+          <a href="https://github.com/jeadedieu/karoo-finance-data-platform" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>View the code and README</a>
+        </div>
+      </div>
+      <figure class="shot">
+        <img src="assets/karoo-dag.webp" width="1177" height="485"
+             alt="Airflow graph of the karoo_daily_pipeline DAG: a shop export, four parallel loads, a source freshness check and a dbt build, all successful">
+        <figcaption>The daily DAG: a shop export, four parallel loads, a freshness check, then dbt.</figcaption>
+      </figure>
+    </article>
+  </div>
+</section>
+
+<!-- ================= AWARDS & RESEARCH ================= -->
+<section id="research" style="padding-top:20px">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">Awards &amp; research</div>
+      <h2>Machine learning and spatial analysis</h2>
+      <p>Earth-observation and public data, modelled with validation that respects time and space, so results hold up
+        on data the model has never seen.</p>
+    </div>
+    <div class="grid2">
+      <article class="card pcard">
+        <span class="badge award">Innovation Award (GEO AI) · ITU AI for Good 2026</span>
+        <h3>HEATWISE: land-surface temperature retrieval</h3>
+        <div class="meta">Team lead · ITU AI and Space Computing Challenge · Feb – Jun 2026</div>
+        <ul>
+          <li>Led modelling strategy and system integration; the team received the Innovation Award (GEO AI) at the ITU
+            AI for Good Global Summit.</li>
+          <li>42 engineered physics-based, spatial, temporal and texture features with a Gradient Boosting ensemble;
+            scene-grouped cross-validation to prevent data leakage.</li>
+          <li>Bias reduced by about 91% against the baseline (0.94 K to 0.080 K), RMSE 1.860 K.</li>
+          <li>Deployed as a Docker container with a GitLab CI/CD pipeline, within CPU-only, under-2 MB and about 256 MB
+            RAM limits.</li>
+        </ul>
+        <ul class="tags"><li>Python</li><li>scikit-learn</li><li>Gradient Boosting</li><li>Docker</li><li>GitLab CI/CD</li></ul>
+      </article>
+
+      <article class="card pcard">
+        <span class="badge">Beihang University · team of 5 · May 2025</span>
+        <h3>Space-technology ESG index for urban sustainability</h3>
+        <div class="meta">Five cities: Kigali, Quito, Bangkok, Dhaka and Lagos</div>
+        <ul>
+          <li>My role: prediction modelling, data integration and exploratory analysis; led code management and
+            results validation, and brought the team's work together into the final report.</li>
+          <li>11 indicators across environmental, social and governance pillars, from Sentinel-2, Sentinel-5P, MODIS,
+            NASA OCO-2, night-time lights and OpenStreetMap.</li>
+          <li>Compared Linear Regression, Decision Tree, Random Forest and XGBoost with time-ordered validation: XGBoost
+            reached R² 0.834 for air quality and 0.992 for green-space coverage.</li>
+          <li>Final index: Quito 52.65, Kigali 50.96, Dhaka 45.89, Lagos 40.90, Bangkok 38.71.</li>
+        </ul>
+        <ul class="tags"><li>Google Earth Engine</li><li>Remote sensing</li><li>XGBoost</li><li>Random Forest</li><li>GIS</li></ul>
+      </article>
+
+      <article class="card pcard">
+        <span class="badge">Research · Dec 2025 – Jun 2026</span>
+        <h3>Malaria control performance in East Africa</h3>
+        <div class="meta">Remote-sensing-informed assessment across eight countries</div>
+        <ul>
+          <li>Integrated about two decades of environmental and population data across eight countries.</li>
+          <li>Compared Gradient Boosting, Random Forest, Extra Trees and SVR with forward-chaining temporal validation,
+            reaching R² ≈ 0.87.</li>
+          <li>Built a comparative index to evaluate malaria-control outcomes across countries.</li>
+        </ul>
+        <ul class="tags"><li>Python</li><li>pandas</li><li>scikit-learn</li><li>Time-series validation</li></ul>
+      </article>
+
+      <article class="card pcard">
+        <span class="badge">Public health · Rwanda, 2000 – 2019</span>
+        <h3>Road safety and population growth in Rwanda</h3>
+        <div class="meta">World Bank data · statistics, regression and a GIS dashboard</div>
+        <ul>
+          <li>Cleaned and merged World Bank population-growth and road-traffic mortality data for Rwanda, 2000 to 2019.</li>
+          <li>Road deaths fell from 38.0 to 29.4 per 100,000 while the population kept growing. The correlation was
+            negative (r = −0.37) but not statistically significant (p ≈ 0.11), so population growth alone doesn't
+            explain the fall; the analysis points to policy measures such as speed governors, enforcement and the
+            Gerayo Amahoro campaign.</li>
+          <li>Exploratory analysis, OLS hypothesis testing and decision-tree regression, with an interactive ArcGIS
+            dashboard of district-level trends.</li>
+        </ul>
+        <div class="proj-links" style="margin:0 0 14px">
+          <a href="https://github.com/jeadedieu/Road-Safety-Rwanda-Project" target="_blank" rel="noopener">Code on GitHub</a>
+          <a href="https://www.arcgis.com/apps/dashboards/e7f68152e62542589a1d73b6c6994fb7" target="_blank" rel="noopener">Interactive dashboard</a>
+        </div>
+        <ul class="tags"><li>Python</li><li>statsmodels</li><li>scikit-learn</li><li>ArcGIS</li></ul>
+      </article>
+    </div>
+
+    <div class="small-list">
+      <div class="card">
+        <h4>Car plate recognition &amp; parking assignment</h4>
+        <p class="meta" style="margin:0 0 6px;color:var(--muted);font-size:14px">CMU-Africa · Mar – May 2024</p>
+        <p>Reconciled image annotations from multiple sources and standardised labels before retraining; contributed to
+          model training and evaluation.</p>
+      </div>
+      <div class="card">
+        <h4>UAV crop classification with deep learning</h4>
+        <p class="meta" style="margin:0 0 6px;color:var(--muted);font-size:14px">Computer vision</p>
+        <p>Classified crops from drone imagery in PyTorch, comparing ResNet-50 and VGG16.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EXPERIENCE & EDUCATION ================= -->
+<section id="experience" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap two">
+    <div>
+      <div class="head" style="margin-bottom:20px">
+        <div class="eyebrow">Experience</div>
+        <h2>Where I've worked</h2>
+      </div>
+      <ul class="timeline">
+        <li>
+          <h3>Data Scientist Intern / Research Assistant</h3>
+          <div class="when">Rwanda Utilities Regulatory Authority (RURA) &amp; Carnegie Mellon University Africa · Kigali · Jun 2024 – May 2025</div>
+          <ul>
+            <li>Analysed millions of public-transport ticket transactions in Python (pandas, NumPy) to identify demand
+              patterns by route, time and period, providing evidence for transport planning and scheduling.</li>
+            <li>Prepared large-scale transactional data for analysis: merged multiple sources, removed duplicate and
+              inconsistent records, handled missing values and applied validation checks.</li>
+            <li>Engineered time-based and aggregate features; developed and compared regression and time-series models
+              for demand forecasting and scenario analysis.</li>
+            <li>Communicated findings to research and planning stakeholders through reports and visualisations; kept
+              work under Git so results could be reviewed and reproduced.</li>
+          </ul>
+        </li>
+        <li>
+          <h3>International Volunteer</h3>
+          <div class="when">Deqing Volunteer Service Federation · China · Nov 2024 – May 2025</div>
+          <ul><li>Recognised for professionalism and cross-cultural collaboration.</li></ul>
+        </li>
+        <li>
+          <h3>Internet of Things Intern</h3>
+          <div class="when">STES Group · Kigali · Jun – Sep 2021</div>
+          <ul><li>Collected and quality-checked sensor data from Arduino/NodeMCU prototypes, including an automated
+            irrigation system; investigated irregular readings and data-collection issues.</li></ul>
+        </li>
+        <li>
+          <h3>Python Peer Instructor</h3>
+          <div class="when">Empower Forum · University of Rwanda</div>
+          <ul><li>Taught Python to fellow students.</li></ul>
+        </li>
+      </ul>
+    </div>
+    <div class="edu">
+      <div class="head" style="margin-bottom:12px">
+        <div class="eyebrow">Education</div>
+        <h2>Degrees</h2>
+      </div>
+      <div class="item">
+        <h3>MEng, Space Technology Applications (Remote Sensing &amp; GIS)</h3>
+        <div class="when">Beihang University, China · Sep 2024 – Jun 2026</div>
+        <p>Artificial Intelligence, Probability &amp; Statistics, Intelligent Processing of Remote Sensing Imagery</p>
+      </div>
+      <div class="item">
+        <h3>MSc, Electrical and Computer Engineering</h3>
+        <div class="when">Carnegie Mellon University Africa, Kigali · Aug 2023 – Dec 2024</div>
+        <p>Data Inference &amp; Machine Learning, Mathematical Foundations of Machine Learning, Big Data, Applied Computer Vision</p>
+      </div>
+      <div class="item">
+        <h3>BSc (Hons), Electrical Power Engineering</h3>
+        <div class="when">University of Rwanda, College of Science and Technology · Oct 2018 – Nov 2023</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SKILLS ================= -->
+<section id="skills">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">Skills</div>
+      <h2>Tools I use</h2>
+    </div>
+    <div class="skills">
+      <div class="card"><h3>Data engineering</h3>
+        <ul class="tags"><li>Python</li><li>SQL</li><li>PostgreSQL</li><li>ClickHouse</li><li>dbt</li><li>Apache Airflow</li>
+          <li>REST APIs</li><li>Incremental &amp; idempotent loads</li><li>Star schema</li></ul></div>
+      <div class="card"><h3>Quality, governance &amp; DevOps</h3>
+        <ul class="tags"><li>Data-quality rules</li><li>Reconciliation</li><li>Data catalogue &amp; lineage</li><li>DAMA-DMBOK</li>
+          <li>Docker</li><li>Git</li><li>GitHub Actions</li><li>GitLab CI/CD</li><li>Linux</li></ul></div>
+      <div class="card"><h3>Analytics, ML &amp; AI</h3>
+        <ul class="tags"><li>pandas</li><li>NumPy</li><li>scikit-learn</li><li>XGBoost</li><li>PyTorch</li><li>TensorFlow</li>
+          <li>Forecasting</li><li>LLMs &amp; RAG</li><li>LoRA fine-tuning</li><li>Power BI</li><li>Google Earth Engine</li>
+          <li>ArcGIS Pro</li><li>QGIS</li></ul></div>
+    </div>
+    <div class="certs card">
+      <h3 style="margin:0;color:var(--navy);font-size:17px">Certifications</h3>
+      <ul>
+        <li>Deep Learning Specialization, DeepLearning.AI (2026)</li>
+        <li>Power BI Desktop for Business Intelligence, Udemy (2026)</li>
+        <li>Applied Data Science, WorldQuant</li>
+        <li>Innovation in Action, University of Michigan</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact" style="padding-top:10px">
+  <div class="wrap">
+    <div class="contact">
+      <div>
+        <h2>Let's talk</h2>
+        <p>I'm open to data engineering, data science and AI roles, in Kigali or remote. The quickest way to reach me is
+          by email.</p>
+      </div>
+      <div class="btns">
+        <a class="btn" href="mailto:kwizerajean04@gmail.com">kwizerajean04@gmail.com</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/jean-de-dieu-kwizera-0048b2231" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn ghost" href="https://github.com/jeadedieu" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Jean de Dieu Kwizera · Kigali, Rwanda</div>
+</footer>
+</body>
+</html>
